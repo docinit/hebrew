@@ -75,7 +75,7 @@
 
     <script>
         const DATA_URL = "https://raw.githubusercontent.com/docinit/hebrew/main/verb_preps.txt";
-        
+
         const allPossiblePrepositions = ["את", "ל", "ב", "על", "מ", "עם", "אחרי", "בין", "כ", "ליד", "על פי","על פני", "לגבי"];
         let rawData = [];
         let currentPool = [];
@@ -95,10 +95,10 @@
                 const response = await fetch(DATA_URL);
                 if (!response.ok) throw new Error("Ошибка загрузки данных");
                 rawData = await response.json();
-                
+
                 document.getElementById('loader').classList.add('hidden');
                 document.getElementById('main-content').classList.remove('hidden');
-                
+
                 initQuiz();
             } catch (err) {
                 document.getElementById('loader').innerHTML = `
@@ -111,11 +111,11 @@
 
         function initQuiz() {
             let pool = [...rawData];
-            
+
             shuffleArray(pool);
-            
+
             currentPool = pool.slice(0, Math.min(pool.length, quizLimit));
-            
+
             currentIndex = 0;
             correctCount = 0;
             renderQuestion();
@@ -129,22 +129,22 @@
 
             const currentItem = currentPool[currentIndex];
             const correctList = currentItem.p.split(',').map(s => s.trim());
-            
+
             const targetPreposition = correctList[Math.floor(Math.random() * correctList.length)];
-            
+
             document.getElementById('verb-display').innerText = currentItem.v;
             document.getElementById('verb-translation').innerText = currentItem.t;
             document.getElementById('progress-text').innerText = `שאלה ${currentIndex + 1} מתוך ${currentPool.length}`;
             document.getElementById('progress-bar').style.width = `${(currentIndex / currentPool.length) * 100}%`;
             document.getElementById('score-text').innerText = `הצלחה: ${correctCount}`;
-            
+
             const optionsGrid = document.getElementById('options-grid');
             optionsGrid.innerHTML = '';
             document.getElementById('feedback-ui').classList.add('hidden');
 
             let distractors = allPossiblePrepositions.filter(p => !correctList.includes(p));
             shuffleArray(distractors);
-            
+
             let finalOptions = [targetPreposition, ...distractors.slice(0, 3)];
             shuffleArray(finalOptions);
 
@@ -163,18 +163,19 @@
 
             const feedbackBox = document.getElementById('feedback-box');
             document.getElementById('feedback-ui').classList.remove('hidden');
-
+            const comment = currentItem?.c ?? "";
+            const commentHtml = `<br><span class="text-sm font-normal">${comment}</span>`;
             if (allCorrectList.includes(selected)) {
                 correctCount++;
                 btn.classList.add('border-green-500', 'bg-green-50', 'text-green-700');
                 feedbackBox.className = "p-4 rounded-2xl mb-4 font-bold text-lg bg-green-100 text-green-800 text-center";
-                feedbackBox.innerText = allCorrectList.length > 1 
-                    ? `נכון! אפשר גם: ${allCorrectList.filter(x => x !== selected).join(', ')}` 
-                    : "כל הכבוד! תשובה נכונה.";
+                feedbackBox.innerHTML = (allCorrectList.length > 1
+                    ? `נכון! אפשר גם: ${allCorrectList.filter(x => x !== selected).join(', ')}`
+                    : "כל הכבוד! תשובה נכונה.")+commentHtml;
             } else {
                 btn.classList.add('border-red-500', 'bg-red-50', 'text-red-700');
                 feedbackBox.className = "p-4 rounded-2xl mb-4 font-bold text-lg bg-red-100 text-red-800 text-center";
-                feedbackBox.innerText = `טעות. התשובה הנכונה: ${allCorrectList.join(' או ')}`;
+                feedbackBox.innerHTML = (`טעות. התשובה הנכונה: ${allCorrectList.join(' או ')}`) + commentHtml;
                 btns.forEach(b => {
                     if (allCorrectList.includes(b.innerText)) b.classList.add('border-green-500', 'bg-green-50');
                 });
