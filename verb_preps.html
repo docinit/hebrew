@@ -168,13 +168,13 @@
                 correctCount++;
                 btn.classList.add('border-green-500', 'bg-green-50', 'text-green-700');
                 feedbackBox.className = "p-4 rounded-2xl mb-4 font-bold text-lg bg-green-100 text-green-800 text-center";
-                feedbackBox.innerText = (allCorrectList.length > 1
+                feedbackBox.innerText = allCorrectList.length > 1
                     ? `נכון! אפשר גם: ${allCorrectList.filter(x => x !== selected).join(', ')}`
-                    : "כל הכבוד! תשובה נכונה.")+comment;
+                    : "כל הכבוד! תשובה נכונה."+comment;
             } else {
                 btn.classList.add('border-red-500', 'bg-red-50', 'text-red-700');
                 feedbackBox.className = "p-4 rounded-2xl mb-4 font-bold text-lg bg-red-100 text-red-800 text-center";
-                feedbackBox.innerText = (`טעות. התשובה הנכונה: ${allCorrectList.join(' או ')}`) + comment;
+                feedbackBox.innerText = `טעות. התשובה הנכונה: ${allCorrectList.join(' או ')}` + comment;
                 btns.forEach(b => {
                     if (allCorrectList.includes(b.innerText)) b.classList.add('border-green-500', 'bg-green-50');
                 });
