@@ -179,6 +179,8 @@
                 btns.forEach(b => {
                     if (allCorrectList.includes(b.innerText)) b.classList.add('border-green-500', 'bg-green-50');
                 });
+                const commentBox = document.getElementById('comment-box');
+                commentBox.innerText = currentItem.c ?? "";
             }
         }
 
