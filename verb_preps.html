@@ -129,7 +129,7 @@
                 return;
             }
 
-            const currentItem = currentPool[currentIndex];
+            currentItem = currentPool[currentIndex];
             const correctList = currentItem.p.split(',').map(s => s.trim());
 
             const targetPreposition = correctList[Math.floor(Math.random() * correctList.length)];
